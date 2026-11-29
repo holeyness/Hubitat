@@ -371,7 +371,7 @@ def update() {
         handleEvent("filter_life_percentage", response.filterLifePercent)
 
         state.display = response.screenSwitch == 1
-        handleEvent("display", response.screenSwitch)
+        handleEvent("display", response.screenSwitch == 1)
 
         state.lacks_water = response.waterLacksState == 1
         handleEvent("lacks_water", response.waterLacksState == 1)
