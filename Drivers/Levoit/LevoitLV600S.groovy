@@ -186,14 +186,14 @@ def setMode(mode) {
 
 
 def setWarmEnabled(warm_enabled) {
-  logDebug "setWarmEnabled(${enabled})"
+  logDebug "setWarmEnabled(${warm_enabled})"
   def enabled = warm_enabled == "on"
 
   if (enabled) {
     if (state.warm_level == null || state.warm_level < 1) {
       setWarmLevel(1)
     } else {
-      setWarmEnabled(state.warm_level)
+      setWarmLevel(state.warm_level)
     }
   } else {
     setWarmLevel(0)
